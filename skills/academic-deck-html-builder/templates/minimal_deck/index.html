@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学术汇报离线交互演示系统 - 模板骨架</title>
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage">
+      <!-- 参照网格 (按G切换) -->
+      <div id="guideGrid" class="guide-grid"></div>
+
+      <!-- Slide 1: 封面 -->
+      <section class="slide active" data-page="1" id="s1">
+        <div class="cover-container">
+          <div class="cover-kicker">ACADEMIC INTERACTIVE PRESENTATION DECK</div>
+          <h1 class="cover-title">学术汇报离线HTML交互演示系统</h1>
+          <div class="cover-sub">基于 Web 标准的多模态学术成果呈现与分级交付规范</div>
+          <div class="cover-byline">
+            研究者：学术课题组　｜　数字人文与交互计算实验室　｜　2026年10月
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>学术课题组 · 研究生学位论文开题与答辩汇报</span>
+          <span class="folio">01 <i>/ 03</i></span>
+        </footer>
+      </section>
+
+      <!-- Slide 2: 方法论与证据链 -->
+      <section class="slide" data-page="2" id="s2">
+        <div class="kicker">RESEARCH METHODOLOGY & EVIDENCE FRAMEWORK</div>
+        <h1 class="slide-title">研究方法与论证框架</h1>
+        <div class="slide-subtitle">双重证据法考据与跨屏情境工具的协同映射</div>
+
+        <div class="two-column-layout">
+          <div class="column-text">
+            <div class="text-card">
+              <h3>01 史学考据后台指导</h3>
+              <p>
+                以二重证据法及现代学术批判为参照，将地下新出实物材料与传世典籍记载相互参照，梳理知识单元（KU）与来源依据，确立展陈叙事的真实性边界。
+                <button class="cite-tag" onclick="showCitation(1)">[1]</button>
+              </p>
+            </div>
+            <div class="text-card">
+              <h3>02 跨屏具身交互转译</h3>
+              <p>
+                围绕大屏宏观沉浸情境与手持端随身工具分工，将考证后的文化知识转化为具身可感知的手持操作（现代考古工具 / 古代简册工具），形成连贯体验。
+                <button class="cite-tag" onclick="showCitation(2)">[2]</button>
+              </p>
+            </div>
+          </div>
+
+          <div class="column-visual">
+            <div class="evidence-tile" onclick="zoomEvidence('assets/synthetic/diagram1.svg', '双重证据法与交互映射框架', '合成矢量示意图 · 严谨规范考据路径')">
+              <img src="assets/synthetic/diagram1.svg" alt="方法论示意图" />
+              <div class="evidence-caption">
+                <span>图1 双重证据法与交互映射框架</span>
+                <span class="evidence-badge">点击放大 ↗</span>
+              </div>
+            </div>
+            <div class="evidence-tile" onclick="zoomEvidence('assets/synthetic/evidence1.svg', '知识单元与文物证据溯源图谱', '合成文物标引图谱 · 溯源层位与文书类型')">
+              <img src="assets/synthetic/evidence1.svg" alt="证据图谱" />
+              <div class="evidence-caption">
+                <span>图2 知识单元与文物证据溯源图谱</span>
+                <span class="evidence-badge">点击放大 ↗</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>第二章 · 理论框架与研究方法</span>
+          <span class="folio">02 <i>/ 03</i></span>
+        </footer>
+      </section>
+
+      <!-- Slide 3: 多模态验收与0 Uncaught Errors -->
+      <section class="slide" data-page="3" id="s3">
+        <div class="kicker">MULTIMODAL DELIVERY & ACCEPTANCE RUBRIC</div>
+        <h1 class="slide-title">多模态交付与验收指标</h1>
+        <div class="slide-subtitle">工程理性原则下的多模块分级判定与 0 Uncaught Errors 底线</div>
+
+        <div class="matrix-layout">
+          <div class="matrix-card crimson">
+            <h3>01 0 Uncaught Errors 质量底线</h3>
+            <p>
+              在离线环境下以控制台 0 未捕获异常（无脚本崩溃、核心本地资源无404）为核心底线；理性包容第三方字体回退与CSS前缀等无害 Warning，拒绝教条卡死交付。
+              <button class="cite-tag" onclick="showCitation(3)">[3]</button>
+            </p>
+          </div>
+          <div class="matrix-card">
+            <h3>02 多模态分级交付验收</h3>
+            <p>
+              在毕业设计成果包中，PPTX与高清PNG序列属于正式完工成果；Web原型即使偶发入口缺失，严格出具定向补正通知，绝不全盘一刀切推翻已有正式设计。
+              <button class="cite-tag" onclick="showCitation(4)">[4]</button>
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>第三章 · 技术审计与交付标准</span>
+          <span class="folio">03 <i>/ 03</i></span>
+        </footer>
+      </section>
+
+      <!-- 全局模态弹窗 (证据卡 / 引文 / 备忘) -->
+      <div id="deckModal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-dialog" onclick="event.stopPropagation()">
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+          <div id="modalContent"></div>
+        </div>
+      </div>
+
+      <!-- 页面导航按钮 (支持点击与触控翻页) -->
+      <nav class="deck-controls" aria-label="Slide Controls">
+        <button id="prevBtn" class="nav-btn" onclick="prevSlide()" aria-label="上一页">‹</button>
+        <button id="nextBtn" class="nav-btn" onclick="nextSlide()" aria-label="下一页">›</button>
+      </nav>
+
+      <!-- 快捷提示 -->
+      <div class="keyboard-hint-bar">
+        左右键/按钮: 翻页 ｜ F: 全屏 ｜ R: 演讲备忘 ｜ G: 参考线 ｜ ESC: 关闭弹窗
+      </div>
+    </div>
+  </div>
+
+  <script src="deck-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

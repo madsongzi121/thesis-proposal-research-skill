@@ -1,0 +1,31 @@
+{
+  "project": "Minimal Academic HTML Presentation Skeleton",
+  "version": "1.0.0",
+  "generated_at": "2026-10-24",
+  "data_integrity": {
+    "is_synthetic": true,
+    "privacy_compliant": true,
+    "has_private_field_photos": false,
+    "has_copyright_restricted_plates": false
+  },
+  "assets": [
+    {
+      "id": "synthetic-diagram-01",
+      "file": "assets/synthetic/diagram1.svg",
+      "type": "image/svg+xml",
+      "dimensions": [800, 500],
+      "figure_title": "双重证据法史料考据与交互映射框架示意图",
+      "provenance": "合成示例数据，无受保护图像",
+      "used_on_pages": [2]
+    },
+    {
+      "id": "synthetic-evidence-01",
+      "file": "assets/synthetic/evidence1.svg",
+      "type": "image/svg+xml",
+      "dimensions": [800, 500],
+      "figure_title": "知识单元与文物证据溯源图谱",
+      "provenance": "合成文物标引示例，无实物高清版权限制",
+      "used_on_pages": [2, 3]
+    }
+  ]
+}

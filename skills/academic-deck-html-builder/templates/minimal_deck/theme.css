@@ -1,0 +1,435 @@
+/* ==========================================================================
+   theme.css - 学术演示纯离线标准排版样式
+   16:9 (1920x1080) 逻辑视口 + 等比缩放自适应
+   ========================================================================== */
+
+:root {
+  --bg-primary: #f8f6f0;
+  --bg-surface: #ffffff;
+  --text-primary: #1f1e1c;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --brand-crimson: #a62624;
+  --brand-accent: #2c5282;
+  --border-light: #e7e5e4;
+  --border-dark: #d6d3d1;
+  --font-serif: "Songti SC", "SimSun", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 外层视口容器 */
+#viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 1920x1080 固定比例缩放舞台 */
+#stage {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  background-color: var(--bg-primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+/* 幻灯片单页 */
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  padding: 80px 100px;
+  display: none;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+}
+
+.slide.active {
+  display: block;
+}
+
+/* 顶部导引与标题 */
+.kicker {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--brand-crimson);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+h1.slide-title {
+  font-family: var(--font-serif);
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.slide-subtitle {
+  font-size: 26px;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* 封面页版式 */
+.cover-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-left: 60px;
+  border-left: 6px solid var(--brand-crimson);
+}
+
+.cover-kicker {
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--brand-crimson);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: 68px;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+}
+
+.cover-sub {
+  font-size: 32px;
+  color: var(--text-secondary);
+  margin-bottom: 60px;
+  line-height: 1.4;
+}
+
+.cover-byline {
+  font-size: 22px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-dark);
+  padding-top: 24px;
+  max-width: 900px;
+}
+
+/* 双栏排版网格 */
+.two-column-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-top: 20px;
+}
+
+.column-text {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.text-card {
+  background: var(--bg-surface);
+  padding: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.text-card h3 {
+  font-size: 24px;
+  color: var(--brand-crimson);
+  margin-bottom: 14px;
+  font-family: var(--font-serif);
+}
+
+.text-card p {
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* 证据卡多媒体视窗 */
+.column-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.evidence-tile {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.evidence-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-crimson);
+}
+
+.evidence-tile img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  background-color: #fafafa;
+  border-radius: 4px;
+}
+
+.evidence-caption {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  display: flex;
+  justify-content: space-between;
+}
+
+.evidence-badge {
+  font-size: 13px;
+  padding: 2px 8px;
+  background-color: #e2e8f0;
+  border-radius: 4px;
+  color: #475569;
+}
+
+/* 矩阵指标卡片 */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-top: 30px;
+}
+
+.matrix-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--brand-accent);
+  border-radius: 8px;
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.matrix-card.crimson {
+  border-top-color: var(--brand-crimson);
+}
+
+.matrix-card h3 {
+  font-size: 26px;
+  font-family: var(--font-serif);
+  margin-bottom: 18px;
+  color: var(--text-primary);
+}
+
+.matrix-card p {
+  font-size: 20px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* 学术角标与引用链接 */
+button.cite-tag {
+  background: none;
+  border: none;
+  color: var(--brand-crimson);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 18px;
+  vertical-align: super;
+}
+
+button.cite-tag:hover {
+  text-decoration: underline;
+}
+
+/* 页脚指示器 */
+footer.slide-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 100px;
+  right: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-dark);
+  padding-top: 16px;
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.folio {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 弹窗模态框 (证据卡放大 / 引文 / 备忘) */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--bg-surface);
+  width: 900px;
+  max-height: 800px;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow-y: auto;
+}
+
+.modal-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}
+
+.modal-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.modal-body {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.modal-image {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  margin-bottom: 20px;
+  background-color: #fafafa;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+}
+
+/* 底部操作快捷浮层提示 */
+.keyboard-hint-bar {
+  position: absolute;
+  bottom: 16px;
+  right: 24px;
+  background: rgba(0,0,0,0.7);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* 参考线网格 (按G呼出) */
+.guide-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  display: none;
+  border: 2px dashed rgba(220, 38, 38, 0.4);
+  z-index: 999;
+}
+
+.guide-grid.active {
+  display: block;
+}
+
+/* 翻页导航浮层按钮 */
+.deck-controls {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.nav-btn:hover {
+  background: var(--brand-crimson);
+  color: #ffffff;
+  border-color: var(--brand-crimson);
+  transform: translateY(-1px);
+}
+
+.nav-btn:active {
+  transform: translateY(1px);
+}

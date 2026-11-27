@@ -1,0 +1,91 @@
+{
+  "matrix_version": "1.0",
+  "topic": "文化遗产数字化与公众互动阐释学术史综合研究",
+  "silos": [
+    {
+      "id": "silo_1_technology_presentation",
+      "name": "文化遗产数字化与多模态叙事",
+      "intellectual_evolution": "从传统静态三维几何重建向语义知识图谱重构、互动叙事与受众情境认知演进。",
+      "key_authors_and_debates": [
+        {
+          "author": "示例学者甲等 (2025)",
+          "anchor": "[合成] 虚拟文化遗产学报, 2025(2): 10-20",
+          "argument": "提出文化遗产多模态数字表征模型，推动由单向视觉陈列向受众交互认知转型。",
+          "is_synthetic": true
+        }
+      ],
+      "figure_anchors": [
+        {
+          "figure_id": "fig_1",
+          "type": "co_occurrence_network",
+          "role": "main_text",
+          "caption_metadata": "数据源：WoS核心合集示例集（N=450），切片=1年，TopN=30，Pathfinder剪枝。",
+          "substantive_claim": "知识演进网络中‘交互叙事’呈现显著中介中心度（Centrality > 0.1），构成连接技术架构与受众认知的中介桥梁。"
+        }
+      ]
+    },
+    {
+      "id": "silo_2_historical_methodology",
+      "name": "历史证据方法流变与跨学科互证",
+      "intellectual_evolution": "从王国维二重证据说发展至地下材料与传世文献的多元对勘，并在数字技术支撑下探索跨媒介互证机制。",
+      "key_authors_and_debates": [
+        {
+          "author": "示例学者乙 (2024)",
+          "anchor": "[合成] 历史考据与计算科学, 2024(4): 45-56",
+          "argument": "探讨将考据互证思维转译为计算化辅助分析工具的方法路径。",
+          "is_synthetic": true
+        }
+      ],
+      "figure_anchors": [
+        {
+          "figure_id": "fig_2",
+          "type": "burstness_plot",
+          "role": "main_text",
+          "caption_metadata": "数据源：方法史示例库（N=380），突现参数γ=1.0，最小持续时间=2年。",
+          "substantive_claim": "‘情境互证’在近期呈现显著突发关注强度（Burst Strength），反映出学者对跨学科互证工具的探索趋势。"
+        }
+      ]
+    }
+  ],
+  "cross_silo_synthesis": {
+    "intersection_tensions": "数字技术板块多偏向三维渲染与交互界面表现，缺乏对史料考据异释的深层逻辑支持；历史考据板块偏重纯案头文本比对，缺乏公众可感知的交互载体。两者在展陈情境中存在工具与认知的转译脱节。"
+  },
+  "derived_research_gap": {
+    "gap_statement": "当前出土文字类文化遗产的数字化展示普遍停留在单向展示与静态字形放大，缺乏将学术考据互证思维转译为公众可参与探索的情境化交互工具，导致受众面对残缺史料与学术异释时存在理解阻隔。",
+    "grounding_evidence": "由数字化展示与考据方法两大板块交叉盲区推导：既有数字方案缺考据互勘逻辑，既有考据成果缺交互载体，公众展陈缺少文物互证情境。",
+    "is_ungrounded_or_vacuous": false,
+    "scope_limitations": "本缺口针对出土文字类展陈交互情境，不否定已有通用三维几何建模与文字学案头专著的学术贡献。"
+  },
+  "proposed_research_questions": [
+    {
+      "question_id": "RQ1",
+      "statement": "如何将二重证据法的‘文物互勘’考据思维转化为展陈公众可操作的情境化交互工具机制？",
+      "method_suitability_rationale": "互证方法论本身即为地下材料与传世文献的双向勘验，天然适配多模态交互对勘界面的逻辑架构。"
+    }
+  ],
+  "prototype_positioning": {
+    "role": "research_foundation_entry_point",
+    "is_external_publication": false,
+    "description": "前期自研概念Demo与探索性原型（收录于附录）作为课题前期技术积累与切入点，不作外部发表学术文献引用。",
+    "work_tone": "exploratory_intended",
+    "tone_statement": "拟构建的交互系统旨在探索多模态简牍叙事的可行性，拟用于开展可用性走查与访谈，不作既成效果断言。"
+  },
+  "citation_audit": [
+    {
+      "id": "ref_demo_1",
+      "author": "示例学者甲等",
+      "year": 2025,
+      "source": "[合成] 虚拟文化遗产学报, 2025(2): 10-20",
+      "is_synthetic": true,
+      "synthetic_label": "[合成]"
+    },
+    {
+      "id": "ref_demo_2",
+      "author": "示例学者乙",
+      "year": 2024,
+      "source": "[合成] 历史考据与计算科学, 2024(4): 45-56",
+      "is_synthetic": true,
+      "synthetic_label": "[合成]"
+    }
+  ]
+}

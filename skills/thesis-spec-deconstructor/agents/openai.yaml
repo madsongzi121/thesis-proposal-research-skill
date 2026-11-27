@@ -1,0 +1,5 @@
+interface:
+  display_name: 学术模板逆向与规范解构
+  short_description: 逆向解析论文/开题DOCX排版几何与大纲骨架，脱敏生成规范契约与写作框架
+policy:
+  allow_implicit_invocation: true

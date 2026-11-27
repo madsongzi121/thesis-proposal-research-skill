@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <rect width="800" height="500" fill="#f8f9fa" rx="12" stroke="#dcdcdc" stroke-width="2"/>
+  <text x="40" y="50" font-family="sans-serif" font-size="20" font-weight="bold" fill="#333333">
+    [Synthetic Academic Diagram] 双重证据法史料考据与交互映射框架
+  </text>
+  <text x="40" y="80" font-family="sans-serif" font-size="14" fill="#666666">
+    来源：合成示例数据 (Synthetic Example Data) · 无受保护图像
+  </text>
+  
+  <!-- Flow nodes -->
+  <g transform="translate(60, 130)">
+    <rect width="180" height="90" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+    <text x="90" y="40" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1a73e8">地下新出实物材料</text>
+    <text x="90" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">出土图版 / 释文考订</text>
+  </g>
+
+  <g transform="translate(310, 130)">
+    <rect width="180" height="90" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="2"/>
+    <text x="90" y="40" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#b06000">传世文献典籍记载</text>
+    <text x="90" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">传世典籍 / 官私史乘</text>
+  </g>
+
+  <g transform="translate(560, 130)">
+    <rect width="180" height="90" rx="8" fill="#ceead6" stroke="#137333" stroke-width="2"/>
+    <text x="90" y="40" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#137333">情境交互设计转译</text>
+    <text x="90" y="65" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#555555">双端协同 / 具身认知</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="240" y1="175" x2="310" y2="175" stroke="#70757a" stroke-width="2" stroke-dasharray="4,4"/>
+  <line x1="490" y1="175" x2="560" y2="175" stroke="#70757a" stroke-width="2"/>
+
+  <!-- Lower summary box -->
+  <g transform="translate(60, 280)">
+    <rect width="680" height="160" rx="8" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <text x="30" y="40" font-family="sans-serif" font-size="15" font-weight="bold" fill="#202124">
+      方法论核心机制说明 (Methodological Notes)
+    </text>
+    <text x="30" y="75" font-family="sans-serif" font-size="13" fill="#3c4043">
+      1. 二重证据法作为后台史学考证指导，支撑展陈叙事真实性与历史语境。
+    </text>
+    <text x="30" y="105" font-family="sans-serif" font-size="13" fill="#3c4043">
+      2. 交互系统将经过考据的知识单元（KU）转化为大屏场景与手持工具交互逻辑。
+    </text>
+    <text x="30" y="135" font-family="sans-serif" font-size="13" fill="#3c4043">
+      3. 本地离线环境独立渲染，无任何外部在线网络依赖。
+    </text>
+  </g>
+</svg>
