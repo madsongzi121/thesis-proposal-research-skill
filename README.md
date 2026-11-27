@@ -1,126 +1,112 @@
-# 毕设开题研究skill · Thesis Proposal Research Skill
+# Thesis Proposal Research Skill (毕设开题研究skill)
 
-> **中文简介**：面向毕业设计、学位论文开题与人文/数字人文研究的 12 模块技能套件。涵盖学校模板逆向、文献题录转换、CiteSpace 计量防伪审计、学术史谱系梳理、GB/T 7714 引文核验、Word 原生批注保护性修订与离线汇报演示——按你的一句话需求自动裁剪最短路径，绝不强行跑满全套。
->
-> **English Summary**: A 12-module AI Skill suite for thesis proposals and humanities/digital-humanities research—covering spec deconstruction, bibliographic conversion, CiteSpace metric auditing, historiographical mapping, GB/T 7714 verification, protected OOXML Word track-changes/comments, and request-driven DAG routing.
+一套面向毕业设计、学位论文开题与人文/数字人文研究的 **12 模块跨平台 AI Agent Skill 套件**（支持 macOS 与 Windows）。
 
-![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-7C3AED)
-![Python](https://img.shields.io/badge/Python-3.9%2B%20(Stdlib%20First)-3776AB)
-![Node](https://img.shields.io/badge/Node.js-22%2B%20(CNKI%20Optional)-339933)
-![Modules](https://img.shields.io/badge/Modules-12%20Plug--and--Play-blueviolet)
-
-![毕设开题研究skill 流程图](assets/workflow-overview.png)
+它串联了**从学校模板规范逆向 → 一手史料采录与多源题录清洗 → CiteSpace 计量防伪审计与学术史谱系梳理 → 开题综述论证 → GB/T 7714 引文核验 → OOXML Word 保护性修订与原生批注 → 跨屏交互设计与离线汇报演示**的完整研究链路，并内置**智能阶段路由总控（`S12: research-project-pipeline-router`）**，根据用户的自然语言诉求动态裁剪最小必要路径——例如仅需修改单句并保留 Word 批注时，只调度 `S09`，绝不机械强跑全部 12 步。
 
 ---
 
-## 一、用大白话说，这玩意儿是干嘛的？
-
-做毕业设计、写开题报告或做人文社科研究，痛点往往特别碎、特别杂：
-- 学校发了个 Word 模板，到底每一级标题几号字、页边距多少？自己肉眼看老看漏；
-- 从知网 / WoS 导了一堆题录，格式乱七八糟，导入 CiteSpace 报错，或者别人给的计量指标不知道靠不靠谱；
-- 导师已经签字通过的前两章**绝对不能动**，只想在第 5 页改两句话并留 Word 批注，怕 AI 把全文改乱；
-- 参考文献缺页码、把 DOI 错填成页码、网页文献 `[EB/OL]` 格式不合规……
-
-**这套 Skill 就像一个「12 件套学术工具箱 + 聪明的前台调度员」**：
-- **你说要干嘛，它只掏出对应的那把工具**：你说「只改第 5 页错别字并加批注」，它就只调 `S09` Word 保护性批注，绝不拉着你跑前面 8 步；
-- **硬核防造假、讲证据**：所有产出文件都有 SHA-256 留痕；缺原文页码就老实标 `[待核原文]`，绝不胡编；导师锁定的章节走底层字节比对，保证一字不改；
-- **脚本零重型依赖**：核心调度引擎与大部分工具只用 Python 标准库就能跑，Mac 和 Windows 通用。
-
----
-
-## 二、12 个模块一目了然（要啥用啥）
+## 智能路由机制（AI 如何按不同研究诉求动态裁剪路径）
 
 ```mermaid
 flowchart TD
-    REQ["你的一句话需求"] --> R["S12 智能路由总控<br/>自动裁剪最短路径"]
-    R --> P1["S01 拆解学校 Word 模板"]
-    R --> P2["S02-S03 史料采录 & 题录清洗"]
-    R --> P3["S04-S06 CiteSpace审计 · 学术史 · 开题综述"]
-    R --> P4["S08-S09 引文核验 & Word 原生批注修订"]
-    R --> P5["S10-S11 跨屏交互设计 & 离线汇报 HTML"]
+    Start["用户输入研究诉求 / 打开课题目录"] --> S12["S12 research-project-pipeline-router<br/>意图解析 + 动态裁剪最小 DAG + 交接治理"]
+    S12 -->|Path A: 仅修改单句 / 锁定已签字章节| S09["S09 OOXML 保护性修订与原生批注<br/>受保护章节字节级防篡改"]
+    S12 -->|Path B: 仅做文献检索与题录清洗| S03["S03 多源题录转换与 PRISMA 去重<br/>支持知网 / WoS / RIS"]
+    S12 -->|Path C: 纯质性学术史梳理（不做计量）| S05["S05 学术史谱系长轴与断言核查"]
+    S05 --> S06["S06 问题驱动型开题综述与论证"]
+    S12 -->|Path D: 完整毕设开题全链路| S01["S01 学校论文模板逆向与规范解构"]
+    S01 --> S02["S02-S03 史料采录与文献题录清洗"]
+    S02 --> S04["S04 CiteSpace 计量图谱防伪审计"]
+    S04 -.完整闭环.-> S06
+    S06 -.完整闭环.-> S08["S08 GB/T 7714 句级引文核验"]
+    S08 -.完整闭环.-> S09
+    S06 -.可选交付.-> S11["S10 跨屏叙事设计 / S11 离线汇报 HTML"]
 ```
-
-| 阶段 | 模块 | 大白话说明 | 状态 |
-|---|---|---|---|
-| **S01** | `thesis-spec-deconstructor` | 把学校发的论文模板拆解成结构化规范清单（字体/字号/边距/样式继承） | ✅ 可用 |
-| **S02** | `archaeological-slip-extractor` | 出土文献/简牍等一手史料核定采录与清洗 | ✅ 可用 |
-| **S03** | `bibliographic-retrieval-converter` | 知网 / WoS / RIS 文献题录清洗转换 + PRISMA 去重日志 | ✅ 可用 |
-| **S04** | `bibliometric-graph-auditor` | CiteSpace 计量图谱拓扑指标防伪审计（防乱解 Q/S 值与中介中心性） | ✅ 可用 |
-| **S05** | `historiographical-genealogy-mapper` | 梳理学术史脉络与流派演进时间轴，检查史学断言依据 | ✅ 可用 |
-| **S06** | `literature-review-argument-synthesizer` | 把文献梳理升级成「问题驱动」的开题论证综述 | ✅ 可用 |
-| **S07** | `evidence-graph-content-organizer` | 文化遗产/研究证据知识图谱结构校验 | 🚧 待验收 |
-| **S08** | `academic-citation-verifier` | GB/T 7714 参考文献清洗与著录核验（区分期刊 `[J]` 与网页 `[EB/OL]`） | 🚧 待验收 |
-| **S09** | `ooxml-track-annotator` | **Word 原生修订（Track Changes）+ 批注**，支持锁定受保护章节防篡改 | ✅ 可用 |
-| **S10** | `cross-screen-narrative-designer` | 展陈/交互毕设的跨屏情境叙事与交互规格评测 | ✅ 可用 |
-| **S11** | `academic-deck-html-builder` | 离线学术答辩 HTML 演示系统校验与本地启动器 | 📋 待验收 |
-| **S12** | `research-project-pipeline-router` | **总控调度器**：听懂 12 种自然语言需求，按需拼装最小工作流 | ✅ 可用 |
-
-> 完整模块文档与路由规则见 [skills/research-project-pipeline-router/SKILL.md](skills/research-project-pipeline-router/SKILL.md)。
 
 ---
 
-## 三、3 分钟快速上手（Mac / Windows 通用）
+## 套件模块一览（12 个专业模块）
 
-### 1）直接让总控按你的自然语言规划步骤
+| 阶段 | 模块名称 | 核心职责 | 适用场景与当前状态 |
+| :--- | :--- | :--- | :--- |
+| **S01** | [`thesis-spec-deconstructor`](skills/thesis-spec-deconstructor/SKILL.md) | **论文模板逆向与规范解构** | 拆解学校 Word 模板的样式继承、字号、边距与层级契约（✅ 可用） |
+| **S02** | [`archaeological-slip-extractor`](skills/archaeological-slip-extractor/SKILL.md) | **出土文献整理本核定采录** | 一手史料/简牍记录的标准化清洗、归档与排除留痕（✅ 可用） |
+| **S03** | [`bibliographic-retrieval-converter`](skills/bibliographic-retrieval-converter/SKILL.md) | **多源题录转换与 PRISMA 清洗** | 清洗转换知网 / WoS / RIS 题录并输出去重日志，绝不伪造缺失语种或字段（✅ 可用） |
+| **S04** | [`bibliometric-graph-auditor`](skills/bibliometric-graph-auditor/SKILL.md) | **CiteSpace 计量图谱防伪审计** | 核验共现网络拓扑指标（Q/S 值、中介中心性等）语义准确性（✅ 可用） |
+| **S05** | [`historiographical-genealogy-mapper`](skills/historiographical-genealogy-mapper/SKILL.md) | **学术史谱系长轴构建** | 梳理研究流派演进时间轴，核查史学断言的年代与证据链（✅ 可用） |
+| **S06** | [`literature-review-argument-synthesizer`](skills/literature-review-argument-synthesizer/SKILL.md) | **开题综述与问题驱动论证** | 将文献矩阵综合为问题驱动型学术综述与开题论证框架（✅ 可用） |
+| **S07** | [`evidence-graph-content-organizer`](skills/evidence-graph-content-organizer/SKILL.md) | **证据知识图谱结构校验** | 校验研究证据单元与双框架本体的结构一致性（🚧 待验收） |
+| **S08** | [`academic-citation-verifier`](skills/academic-citation-verifier/SKILL.md) | **GB/T 7714 句级引文核验** | 清洗参考文献著录项，区分期刊 `[J]` 与电子文献 `[EB/OL]` 规则（🚧 待验收） |
+| **S09** | [`ooxml-track-annotator`](skills/ooxml-track-annotator/SKILL.md) | **OOXML 保护性修订与原生批注** | 在保留原有排版与锁定章节零篡改前提下写入 Word 修订痕迹与批注（✅ 可用） |
+| **S10** | [`cross-screen-narrative-designer`](skills/cross-screen-narrative-designer/SKILL.md) | **跨屏情境叙事与交互设计** | 针对展陈/数字媒体毕设进行多屏角色分配与交互规格评测（✅ 可用） |
+| **S11** | [`academic-deck-html-builder`](skills/academic-deck-html-builder/SKILL.md) | **离线学术汇报 HTML 系统** | 校验离线 HTML 答辩演示包无私有路径泄漏并提供零依赖本地启动器（📋 待验收） |
+| **S12** | [`research-project-pipeline-router`](skills/research-project-pipeline-router/SKILL.md) | **全流程阶段路由与交接治理（总控）** | 解析自然语言研究诉求、计算并发 DAG、执行 SHA-256 交付物契约核验（✅ 可用） |
+
+---
+
+## 快速安装与使用
+
+### 1. 加载到 AI 工具（Claude Code / Codex / Antigravity / Cursor / Gemini CLI）
+将本仓库放入工作区或对应工具的 skills 目录，在对话开头提示 Agent：
+> 「请先阅读 `skills/research-project-pipeline-router/SKILL.md`，根据我当前的课题进度与需求，规划最小执行路径并跳过不需要的阶段。」
+
+### 2. 本地脚本运行（macOS 与 Windows 通用）
+
+核心调度与大多数校验脚本基于 Python 标准库开发，零重型外部依赖（macOS/Linux 用 `python3`，Windows 用 `python`）：
 
 ```bash
-# macOS / Linux（Windows 把 python3 换成 python）
+# 1) 自然语言请求智能规划（输出推荐 DAG、跳过项与脚手架 manifest）
 python3 skills/research-project-pipeline-router/scripts/pipeline_router.py plan-request \
-  --request "论文第5页有一处年代错别字，要求带Word批注修订，不要动前面已签字章节"
-```
+  --request "仅修订论文第5页年代错别字并添加Word批注，保持前面已签字章节原样保护"
 
-### 2）常见单点工具直接跑
-
-```bash
-# 拆解学校 Word 论文模板规范（S01）
+# 2) 按需单独调用各阶段脚本（示例：S01 模板逆向 / S03 题录转换 / S09 保护性批注）
 python3 skills/thesis-spec-deconstructor/scripts/docx_structure_extractor.py --help
-
-# 清洗/转换文献题录 RIS/WoS（S03）
 python3 skills/bibliographic-retrieval-converter/scripts/convert_and_clean_records.py --help
-
-# 对 Word 做保护性修订与原生批注（S09）
 python3 skills/ooxml-track-annotator/scripts/docx_track_annotator.py --help
-```
 
-### 3）（可选）内置知网本地检索配件
-
-缺中文文献时可直接调用（需本机 Chrome + Node.js 22+）：
-```bash
+# 3)（可选）内置知网本地检索配件（需 Node.js 22+ 与本机 Chrome）
 node cnki.cjs doctor
-node cnki.cjs search --topic "你的开题方向" --out "work/search"
+node cnki.cjs search --topic "你的开题研究方向" --out "work/search"
 node scripts/cnki-handoff.cjs --catalog "work/search/catalog.json" --out "work/handoff"
-# 导出的 work/handoff/records.ris 可直接输入 S03 转换器
 ```
-> 详细检索与证据交接说明见 [shared/cnki-workflow.md](shared/cnki-workflow.md)。
+
+> 导出的 `work/handoff/records.ris` 可直接输入 `S03` 题录转换器；完整检索与证据交接规则见 [shared/cnki-workflow.md](shared/cnki-workflow.md)。
 
 ---
 
-## 四、直接对 AI 这样说（复制即用）
-
-- **只改一小段且不能动其他章**：「用 `thesis-proposal-research-skill`，我只要修改第 3 章里的一段话并留下 Word 批注，前面两章导师已签字必须原样保护。」
-- **只做开题文献梳理，不做交互设计**：「用 `thesis-proposal-research-skill`，帮我理清【你的选题】的学术史脉络和开题综述，跳过交互设计和 HTML 演示。」
-- **只查文献并清洗去重**：「只跑 S03，把我的知网和 WoS 题录合并去重，输出 PRISMA 清洗记录。」
-
----
-
-## 五、目录结构
+## 仓库结构
 
 ```text
 thesis-proposal-research-skill/
-├── README.md                  # 本说明文档
-├── cnki.cjs                   # 知网本地检索快捷入口
-├── skills/                    # S01~S12 全部 12 个专业模块（含 SKILL.md、scripts/、references/）
+├── README.md
+├── cnki.cjs
+├── skills/
+│   ├── thesis-spec-deconstructor/               # S01
+│   ├── archaeological-slip-extractor/           # S02
+│   ├── bibliographic-retrieval-converter/       # S03
+│   ├── bibliometric-graph-auditor/              # S04
+│   ├── historiographical-genealogy-mapper/      # S05
+│   ├── literature-review-argument-synthesizer/  # S06
+│   ├── evidence-graph-content-organizer/        # S07
+│   ├── academic-citation-verifier/              # S08
+│   ├── ooxml-track-annotator/                   # S09
+│   ├── cross-screen-narrative-designer/         # S10
+│   ├── academic-deck-html-builder/              # S11
+│   └── research-project-pipeline-router/        # S12 (总控入口)
 ├── scripts/
-│   ├── cnki.cjs               # 知网检索入口
-│   └── cnki-handoff.cjs       # 知网题录证据交接脚本
-├── shared/cnki-workflow.md    # 知网检索与交接规范
-└── .agents/skills/cnki-download-local/  # 内置共享知网配件
+│   ├── cnki.cjs
+│   └── cnki-handoff.cjs
+├── shared/
+│   └── cnki-workflow.md
+└── .agents/skills/cnki-download-local/
 ```
 
 ---
 
-## 六、系列仓库
+## 核心学术与工程原则
 
-- **[CN核心期刊写作skill](https://github.com/madsongzi121/cn-core-journal-writing-skill)**：单篇核心期刊 / 学位论文写作、审查、降重、Word 排版
-- **[CN综述写作skill](https://github.com/madsongzi121/cn-review-writing-skill)**：大批量文献全景统计、自动制图、多智能体长篇综述与审核闭环
-- **毕设开题研究skill**（本仓库）：12 模块毕设开题、文献计量防伪、学术史谱系与 Word 保护性批注修订
+- **目标导向动态路由**：拒绝机械绑定全部 12 步，按实际研究需求（如仅改单句、不做计量、不做 HTML、断点续做）裁剪最短路径。
+- **四分法客观证据治理**：严格区分物理实盘文件（SHA-256 校验）、历史记录、本轮实测与未验收状态；缺页码或残损史料如实标注 `[待核原文]`，严禁编造。
+- **受保护章节防篡改**：对导师已签字章节执行底层 OOXML 字节级比对保护，禁止语义重述或无授权改动。
+- **如实标注模块状态**：在建或待验收模块（S07 / S08 / S11）均在状态表中如实标明，不夸大工程边界。
